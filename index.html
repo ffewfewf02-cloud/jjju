@@ -163,7 +163,7 @@ footer{padding:28px 0 40px;color:var(--mut);font-size:13px;text-align:center;bor
   <h2>Почему именно мы</h2>
   <p class="sub" style="margin-inline:auto">Наведите курсор на иконку или коснитесь её.</p>
   <div class="dock"><ul class="rail" id="rail" aria-label="Наши преимущества"></ul></div>
-  <div class="why" id="why" aria-live="polite"></div>
+  <div class="why" id="whyT" aria-live="polite"></div>
 </div></section>
 
 <section id="faq" style="padding-top:0"><div class="wrap">
@@ -267,7 +267,7 @@ rail.innerHTML=W.map(w=>`<li><div class="tile" role="img" aria-label="${w[1]}">$
 const lis=[...rail.children],still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let cs=[],sw=0,cur=-1;
 const meas=()=>{cs=lis.map(l=>l.offsetLeft+l.offsetWidth/2);sw=lis[0].offsetWidth};
-function say(i){if(i===cur)return;cur=i;$("why").innerHTML=`<h3>${W[i][1]}</h3><p>${W[i][2]}</p>`}
+function say(i){if(i===cur)return;cur=i;$("whyT").innerHTML=`<h3>${W[i][1]}</h3><p>${W[i][2]}</p>`}
 function swell(x){lis.forEach((li,i)=>{let s=0,sh=0;cs.forEach((c,k)=>{const v=isFinite(x)&&!still?Math.max(0,1-Math.abs(x-c)/sw/REACH)**2:0;k===i?s=v:sh+=v*(k<i?1:-1)});
   li.firstChild.style.transform=`translate(${sh*sw*room}px,${-s*.19*sw}px) scale(${1+s*MAG}) rotate(${lean[i]*(1-s)}deg)`})}
 function track(e){const x=e.clientX-rail.getBoundingClientRect().left;swell(x);let n=0;cs.forEach((c,i)=>{if(Math.abs(x-c)<Math.abs(x-cs[n]))n=i});say(n)}
